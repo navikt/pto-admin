@@ -154,7 +154,7 @@ export function hentBrukerStatus(fnr: string): Promise<{ data: { brukerStatus: B
 			query: brukerStatusQuery,
 			variables: { fnr }
 		})
-		.then(response => response.data);
+		.then(response => validateGraphqlResponse(response.data, 'veilarboppfolging'));
 }
 
 const utmeldingskandidatQuery = `
@@ -204,7 +204,7 @@ export function hentUtmeldingskandidat(
 		.post<{
 			data: { utmeldingskandidat: UtmeldingskandidatDto | null };
 		}>(veilarboppfolgingGraphqlUrl, graphqlPayload(utmeldingskandidatQuery, fnr))
-		.then(response => response.data);
+		.then(response => validateGraphqlResponse(response.data, 'veilarboppfolging'));
 }
 
 const oppfolgingsperiodeDetaljerQuery = `
@@ -259,7 +259,7 @@ export function hentOppfolgingsperiodeDetaljer(
 			query: oppfolgingsperiodeDetaljerQuery,
 			variables: { id }
 		})
-		.then(response => response.data);
+		.then(response => validateGraphqlResponse(response.data, 'veilarboppfolging'));
 }
 
 export function republiserOppfolgingshendelse(aktorId: string): Promise<void> {
