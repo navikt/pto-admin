@@ -146,14 +146,12 @@ export interface BrukerStatusDto {
 	};
 }
 
-export function hentBrukerStatus(fnr: string): Promise<{ data: { brukerStatus: BrukerStatusDto } }> {
+export function hentBrukerStatus(fnr: string): Promise<GraphqlResult<{ brukerStatus: BrukerStatusDto | null }>> {
 	return fetchInstance
-		.post<{
-			data: { brukerStatus: BrukerStatusDto };
-		}>(veilarboppfolgingGraphqlUrl, {
-			query: brukerStatusQuery,
-			variables: { fnr }
-		})
+		.post<GraphqlResponse<{ brukerStatus: BrukerStatusDto | null }>>(
+			veilarboppfolgingGraphqlUrl,
+			graphqlPayload(brukerStatusQuery, fnr)
+		)
 		.then(response => validateGraphqlResponse(response.data, 'veilarboppfolging'));
 }
 
