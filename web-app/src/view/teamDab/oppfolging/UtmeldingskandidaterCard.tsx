@@ -19,9 +19,14 @@ export function UtmeldingskandidaterCard() {
 			setError(undefined);
 			setIsLoading(true);
 			const response = await hentUtmeldingskandidat(fnr);
+			if (response.error || !response.data) {
+				setError(response.error ?? 'Mangler data i GraphQL-svaret fra veilarboppfolging.');
+				setData(null);
+				return;
+			}
 			setData(response.data.utmeldingskandidat);
-		} catch (e: any) {
-			setError(e?.toString());
+		} catch (e: unknown) {
+			setError(e instanceof Error ? e.toString() : 'Ukjent feil');
 			setData(null);
 		} finally {
 			setIsLoading(false);

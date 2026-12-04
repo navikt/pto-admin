@@ -1,7 +1,6 @@
 import { fetchInstance, JobId } from './index';
 import { GraphqlResponse, GraphqlResult, graphqlPayload, validateGraphqlResponse } from './graphql';
 
-
 const routingPath = '/api/veilarboppfolging';
 
 const veilarboppfolgingProxyUrl = (appPath: string) => `${routingPath}/veilarboppfolging/api/admin${appPath}`;
@@ -197,11 +196,12 @@ export interface UtmeldingskandidatDto {
 
 export function hentUtmeldingskandidat(
 	fnr: string
-): Promise<{ data: { utmeldingskandidat: UtmeldingskandidatDto | null } }> {
+): Promise<GraphqlResult<{ utmeldingskandidat: UtmeldingskandidatDto | null }>> {
 	return fetchInstance
-		.post<{
-			data: { utmeldingskandidat: UtmeldingskandidatDto | null };
-		}>(veilarboppfolgingGraphqlUrl, graphqlPayload(utmeldingskandidatQuery, fnr))
+		.post<GraphqlResponse<{ utmeldingskandidat: UtmeldingskandidatDto | null }>>(
+			veilarboppfolgingGraphqlUrl,
+			graphqlPayload(utmeldingskandidatQuery, fnr)
+		)
 		.then(response => validateGraphqlResponse(response.data, 'veilarboppfolging'));
 }
 
@@ -249,14 +249,15 @@ export interface OppfolgingsperiodeDetaljerDto {
 
 export function hentOppfolgingsperiodeDetaljer(
 	id: string
-): Promise<{ data: { oppfolgingsperiode: OppfolgingsperiodeDetaljerDto | null } }> {
+): Promise<GraphqlResult<{ oppfolgingsperiode: OppfolgingsperiodeDetaljerDto | null }>> {
 	return fetchInstance
-		.post<{
-			data: { oppfolgingsperiode: OppfolgingsperiodeDetaljerDto | null };
-		}>(veilarboppfolgingGraphqlUrl, {
-			query: oppfolgingsperiodeDetaljerQuery,
-			variables: { id }
-		})
+		.post<GraphqlResponse<{ oppfolgingsperiode: OppfolgingsperiodeDetaljerDto | null }>>(
+			veilarboppfolgingGraphqlUrl,
+			{
+				query: oppfolgingsperiodeDetaljerQuery,
+				variables: { id }
+			}
+		)
 		.then(response => validateGraphqlResponse(response.data, 'veilarboppfolging'));
 }
 

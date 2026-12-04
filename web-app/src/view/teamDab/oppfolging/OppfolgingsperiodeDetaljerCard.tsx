@@ -1,10 +1,7 @@
 import React, { useState } from 'react';
 import { BodyShort, Button, Heading, TextField } from '@navikt/ds-react';
 import { Card } from '../../../component/card/card';
-import {
-	hentOppfolgingsperiodeDetaljer,
-	OppfolgingsperiodeDetaljerDto
-} from '../../../api/veilarboppfolging';
+import { hentOppfolgingsperiodeDetaljer, OppfolgingsperiodeDetaljerDto } from '../../../api/veilarboppfolging';
 import { IdWithCopy } from '../../../component/IdWithCopy';
 
 interface OppfolgingsperiodeDetaljerCardProps {
@@ -31,6 +28,11 @@ export function OppfolgingsperiodeDetaljerCard({ onSlaOppDialogerOgAktiviteter }
 			setError(undefined);
 			setIsLoading(true);
 			const response = await hentOppfolgingsperiodeDetaljer(periodeId);
+			if (response.error || !response.data) {
+				setError(response.error ?? 'Mangler data i GraphQL-svaret fra veilarboppfolging.');
+				setData(undefined);
+				return;
+			}
 			setSistSoktOppfolgingsperiodeId(periodeId);
 			setData(response.data.oppfolgingsperiode);
 		} catch (e: unknown) {
@@ -62,11 +64,17 @@ export function OppfolgingsperiodeDetaljerCard({ onSlaOppDialogerOgAktiviteter }
 					{(() => {
 						const ident = data.ident;
 						return ident ? (
-							<Button type="button" variant="secondary" onClick={() => onSlaOppDialogerOgAktiviteter(ident)}>
+							<Button
+								type="button"
+								variant="secondary"
+								onClick={() => onSlaOppDialogerOgAktiviteter(ident)}
+							>
 								Gå til Dialog og aktiviteter og slå opp bruker
 							</Button>
 						) : (
-							<BodyShort>Kan ikke slå opp dialoger og aktiviteter fordi ident mangler på perioden.</BodyShort>
+							<BodyShort>
+								Kan ikke slå opp dialoger og aktiviteter fordi ident mangler på perioden.
+							</BodyShort>
 						);
 					})()}
 					<IdWithCopy id={sistSoktOppfolgingsperiodeId} label="UUID" />
