@@ -146,15 +146,13 @@ export interface BrukerStatusDto {
 	};
 }
 
-export function hentBrukerStatus(fnr: string): Promise<{ data: { brukerStatus: BrukerStatusDto } }> {
+export function hentBrukerStatus(fnr: string): Promise<GraphqlResult<{ brukerStatus: BrukerStatusDto | null }>> {
 	return fetchInstance
-		.post<{
-			data: { brukerStatus: BrukerStatusDto };
-		}>(veilarboppfolgingGraphqlUrl, {
-			query: brukerStatusQuery,
-			variables: { fnr }
-		})
-		.then(response => response.data);
+		.post<GraphqlResponse<{ brukerStatus: BrukerStatusDto | null }>>(
+			veilarboppfolgingGraphqlUrl,
+			graphqlPayload(brukerStatusQuery, fnr)
+		)
+		.then(response => validateGraphqlResponse(response.data, 'veilarboppfolging'));
 }
 
 const utmeldingskandidatQuery = `
@@ -204,7 +202,7 @@ export function hentUtmeldingskandidat(
 		.post<{
 			data: { utmeldingskandidat: UtmeldingskandidatDto | null };
 		}>(veilarboppfolgingGraphqlUrl, graphqlPayload(utmeldingskandidatQuery, fnr))
-		.then(response => response.data);
+		.then(response => validateGraphqlResponse(response.data, 'veilarboppfolging'));
 }
 
 const oppfolgingsperiodeDetaljerQuery = `
@@ -259,7 +257,7 @@ export function hentOppfolgingsperiodeDetaljer(
 			query: oppfolgingsperiodeDetaljerQuery,
 			variables: { id }
 		})
-		.then(response => response.data);
+		.then(response => validateGraphqlResponse(response.data, 'veilarboppfolging'));
 }
 
 export function republiserOppfolgingshendelse(aktorId: string): Promise<void> {

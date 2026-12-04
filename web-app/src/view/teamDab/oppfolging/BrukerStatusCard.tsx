@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Button, Heading, TextField } from '@navikt/ds-react';
+import { Alert, Button, Heading, TextField } from '@navikt/ds-react';
 import { Card } from '../../../component/card/card';
 import { BooleanTag } from '../../../component/BooleanTag';
 import { hentBrukerStatus, BrukerStatusDto } from '../../../api/veilarboppfolging';
@@ -22,7 +22,15 @@ export const BrukerStatusCard = () => {
 		setIsLoading(true);
 		try {
 			const response = await hentBrukerStatus(fnr);
-			const brukerStatus = response.data.brukerStatus;
+			if (response.error) {
+				setError(response.error);
+				return;
+			}
+			const brukerStatus = response.data?.brukerStatus;
+			if (!brukerStatus) {
+				setError('Mangler brukerstatus i GraphQL-svaret fra veilarboppfolging.');
+				return;
+			}
 			setResults(prev => [
 				...prev,
 				{
@@ -31,8 +39,8 @@ export const BrukerStatusCard = () => {
 					component: <BrukerStatusResult brukerStatus={brukerStatus} />
 				}
 			]);
-		} catch (e: any) {
-			setError(e?.toString());
+		} catch (e: unknown) {
+			setError(e instanceof Error ? e.message : 'En ukjent feil oppstod ved henting av brukerstatus.');
 		} finally {
 			setIsLoading(false);
 		}
@@ -48,7 +56,14 @@ export const BrukerStatusCard = () => {
 				</Button>
 			</form>
 
-			{error && <div className="error-message">{error}</div>}
+			{error && (
+				<Alert variant="error" role="alert">
+					<Heading size="small" level="3">
+						Kunne ikke hente brukerstatus
+					</Heading>
+					<div className="whitespace-pre-wrap">{error}</div>
+				</Alert>
+			)}
 
 			<UserQueryResultsContainer
 				queries={results}
