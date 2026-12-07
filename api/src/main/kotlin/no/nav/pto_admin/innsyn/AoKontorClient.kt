@@ -4,7 +4,6 @@ import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
 import okhttp3.Request
 import okhttp3.RequestBody.Companion.toRequestBody
-import org.slf4j.LoggerFactory
 import tools.jackson.databind.DeserializationFeature
 import tools.jackson.databind.cfg.DateTimeFeature
 import tools.jackson.databind.json.JsonMapper
@@ -15,8 +14,6 @@ class AoKontorClient(
     private val exchangeToken: (String) -> String,
     private val httpClient: OkHttpClient,
 ) {
-    private val log = LoggerFactory.getLogger(this::class.java)
-
     private val objectMapper: JsonMapper = JsonMapper.builder()
         .addModule(KotlinModule.Builder().build())
         .disable(DateTimeFeature.WRITE_DATES_AS_TIMESTAMPS)
@@ -38,7 +35,6 @@ class AoKontorClient(
                 throw RuntimeException("Klarte ikke å hente innsynsdata fra ao-kontor. Status: ${response.code}")
             }
             val body = response.body?.string() ?: throw RuntimeException("Response body is null")
-            log.info("Hentet innsynsdata: $body")
             return objectMapper.readValue(body, BrukerdataUttrekk::class.java)
         }
     }

@@ -6,7 +6,7 @@ import org.apache.poi.ss.util.WorkbookUtil
 import org.apache.poi.xssf.usermodel.XSSFWorkbook
 import org.slf4j.LoggerFactory
 import org.springframework.stereotype.Service
-import tools.jackson.databind.JsonNode
+import tools.jackson.databind.node.ArrayNode
 
 
 @Service
@@ -58,7 +58,7 @@ class InnsynService(
 
     private fun addDataRow(
         sheet: Sheet,
-        rad: List<JsonNode>,
+        rad: ArrayNode,
     ) {
         val dataRow = sheet.createRow(sheet.lastRowNum + 1)
         rad.forEachIndexed { index, node ->

@@ -1,6 +1,6 @@
 package no.nav.pto_admin.innsyn
 
-import tools.jackson.databind.JsonNode
+import tools.jackson.databind.node.ArrayNode
 
 data class BrukerdataUttrekk (
     val ident: String,
@@ -10,5 +10,5 @@ data class BrukerdataUttrekk (
 data class TabellUttrekk(
     val navn: String,
     val kolonner: List<String>,
-    val rader: List<List<JsonNode>>,
+    val rader: List<ArrayNode>,
 )
