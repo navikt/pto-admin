@@ -54,6 +54,7 @@ dependencies {
     implementation(libs.no.nav.common.health)
     implementation(libs.com.squareup.okhttp3.okhttp)
     implementation(libs.org.springframework.boot.spring.boot.configuration.processor)
+    implementation(libs.org.apache.poi.poi.ooxml)
 
     testImplementation(libs.org.springframework.boot.spring.boot.starter.security.oauth2.client)
     testImplementation(libs.org.springframework.boot.spring.boot.starter.security)

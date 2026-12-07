@@ -8,5 +8,7 @@ data class EnvironmentProperties (
 	var poaoTilgangUrl: String = "",
 	var poaoTilgangScope: String = "",
     var naisAadDiscoveryUrl: String = "",
-    var naisAadClientId: String = ""
+    var naisAadClientId: String = "",
+    var aoKontorUrl: String = "",
+    var aoKontorScope: String = "",
 )

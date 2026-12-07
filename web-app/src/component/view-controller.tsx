@@ -5,6 +5,7 @@ import { RepubliseringKafka } from '../view/republisering-kafka/republisering-ka
 import { Veilarbportefolje } from '../view/veilarbportefolje/veilarbportefolje';
 import { TeamDabOppfolgingView } from '../view/teamDab/TeamDabOppfolgingView';
 import { Vedtaksstotte } from '../view/vedtaksstotte/vedtaksstotte';
+import {Innsyn} from "../view/innsyn/Innsyn";
 
 export function ViewController() {
 	const { view } = useViewStore();
@@ -20,6 +21,8 @@ export function ViewController() {
 			return <Veilarbportefolje />;
 		case ViewType.TEAM_DAB:
 			return <TeamDabOppfolgingView />;
+		case ViewType.INNSYN:
+			return <Innsyn />;
 		default:
 			return <Hovedside />;
 	}

@@ -2,6 +2,7 @@ package no.nav.pto_admin.config
 
 import no.nav.common.auth.context.AuthContextHolder
 import no.nav.common.auth.context.AuthContextHolderThreadLocal
+import no.nav.common.rest.client.RestClient
 import no.nav.common.token_client.builder.AzureAdTokenClientBuilder
 import no.nav.common.token_client.client.AzureAdMachineToMachineTokenClient
 import no.nav.common.token_client.client.AzureAdOnBehalfOfTokenClient
@@ -9,8 +10,9 @@ import no.nav.common.utils.EnvironmentUtils
 import no.nav.poao_tilgang.client.PoaoTilgangCachedClient
 import no.nav.poao_tilgang.client.PoaoTilgangClient
 import no.nav.poao_tilgang.client.PoaoTilgangHttpClient
-import no.nav.pto_admin.utils.AzureOboTokenProvider
+import no.nav.pto_admin.innsyn.AoKontorClient
 import no.nav.pto_admin.utils.AppName
+import no.nav.pto_admin.utils.AzureOboTokenProvider
 import org.springframework.boot.context.properties.EnableConfigurationProperties
 import org.springframework.context.annotation.Bean
 import org.springframework.context.annotation.Configuration
@@ -115,4 +117,16 @@ class ApplicationConfig {
 				{ tokenClient.createMachineToMachineToken(properties.poaoTilgangScope) })
 		)
 	}
+
+    @Bean
+    fun aoKontorClient(
+        properties: EnvironmentProperties,
+        azureOboTokenProvider: AzureOboTokenProvider
+    ): AoKontorClient {
+        return AoKontorClient(
+            baseUrl = properties.aoKontorUrl,
+            exchangeToken = { token: String -> azureOboTokenProvider.getOboToken(AppName.AO_OPPFOLGINGSKONTOR, token) },
+            httpClient = RestClient.baseClient(),
+        )
+    }
 }

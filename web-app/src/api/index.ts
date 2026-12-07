@@ -15,7 +15,7 @@ export class HttpError extends Error {
 	}
 }
 
-async function parseHttpError(response: Response): Promise<HttpError> {
+export async function parseHttpError(response: Response): Promise<HttpError> {
 	const fallbackMessage = `HTTP error ${response.status}: ${response.statusText}`;
 	let text = '';
 	const createError = (message: string) => new HttpError(response.status, message, text);
