@@ -15,7 +15,7 @@ export function InnsynCard({ tittel, beskrivelse, hentFil }: InnsynCardProps) {
 	const [isLoading, setIsLoading] = useState(false);
 	const [feilmelding, setFeilmelding] = useState<string | null>(null);
 
-	const hentInnsyn = async (e: React.FormEvent<HTMLFormElement>) => {
+	const hentInnsyn = async (e: React.SubmitEvent<HTMLFormElement>) => {
 		e.preventDefault();
 		setFeilmelding(null);
 		setIsLoading(true);
