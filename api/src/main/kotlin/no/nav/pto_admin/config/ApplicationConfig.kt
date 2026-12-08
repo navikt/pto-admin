@@ -10,7 +10,8 @@ import no.nav.common.utils.EnvironmentUtils
 import no.nav.poao_tilgang.client.PoaoTilgangCachedClient
 import no.nav.poao_tilgang.client.PoaoTilgangClient
 import no.nav.poao_tilgang.client.PoaoTilgangHttpClient
-import no.nav.pto_admin.innsyn.AoKontorClient
+import no.nav.pto_admin.innsyn.client.AoKontorClient
+import no.nav.pto_admin.innsyn.client.VeilarboppfolgingClient
 import no.nav.pto_admin.utils.AppName
 import no.nav.pto_admin.utils.AzureOboTokenProvider
 import org.springframework.boot.context.properties.EnableConfigurationProperties
@@ -126,6 +127,18 @@ class ApplicationConfig {
         return AoKontorClient(
             baseUrl = properties.aoKontorUrl,
             exchangeToken = { token: String -> azureOboTokenProvider.getOboToken(AppName.AO_OPPFOLGINGSKONTOR, token) },
+            httpClient = RestClient.baseClient(),
+        )
+    }
+
+    @Bean
+    fun veilarboppfolgingClient(
+        properties: EnvironmentProperties,
+        azureOboTokenProvider: AzureOboTokenProvider
+    ): VeilarboppfolgingClient {
+        return VeilarboppfolgingClient(
+            baseUrl = properties.veilarboppfolgingUrl,
+            exchangeToken = { token: String -> azureOboTokenProvider.getOboToken(AppName.VEILARBOPPFOLGING, token) },
             httpClient = RestClient.baseClient(),
         )
     }

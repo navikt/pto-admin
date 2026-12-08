@@ -1,6 +1,9 @@
 package no.nav.pto_admin.innsyn
 
 import java.io.ByteArrayOutputStream
+import java.time.LocalDate
+import no.nav.pto_admin.innsyn.client.AoKontorClient
+import no.nav.pto_admin.innsyn.client.VeilarboppfolgingClient
 import org.apache.poi.ss.usermodel.Sheet
 import org.apache.poi.ss.util.WorkbookUtil
 import org.apache.poi.xssf.usermodel.XSSFWorkbook
@@ -12,15 +15,28 @@ import tools.jackson.databind.node.ArrayNode
 @Service
 class InnsynService(
     private val aoKontorClient: AoKontorClient,
+    private val veilarboppfolgingClient: VeilarboppfolgingClient,
 ) {
     private val log = LoggerFactory.getLogger(this::class.java)
 
-    fun hentInnsynsdata(ident: String, token: String, kildesystem: Kildesystem): ByteArray {
+    fun hentInnsynsdata(
+        ident: String,
+        token: String,
+        kildesystem: Kildesystem,
+        fraDato: LocalDate? = null,
+        tilDato: LocalDate? = null,
+    ): ByteArray {
         log.info("Henter innsynsdata fra kildesystem ${kildesystem.name}")
         val data = when (kildesystem) {
             Kildesystem.AO_KONTOR -> aoKontorClient.hentInnsynsdata(
                 ident = ident,
                 token = token,
+            )
+            Kildesystem.VEILARBOPPFOLGING -> veilarboppfolgingClient.hentInnsynsdata(
+                fnr = ident,
+                token = token,
+                fraDato = fraDato,
+                tilDato = tilDato,
             )
         }
         log.info("Konverterer data til excelfil")

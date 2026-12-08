@@ -105,3 +105,4 @@ app:
     pdlpipScope: ${PDLPIP_SCOPE}
     aoKontorUrl: ${AO_OPPFOLGINGSKONTOR_API_URL}
     aoKontorScope: ${AO_OPPFOLGINGSKONTOR_SCOPE}
+    veilarboppfolgingUrl: ${VEILARBOPPFOLGING_ADMIN_API_URL}

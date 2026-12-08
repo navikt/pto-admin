@@ -1,5 +1,7 @@
 package no.nav.pto_admin.innsyn
 
+import no.nav.pto_admin.innsyn.client.AoKontorClient
+import no.nav.pto_admin.innsyn.client.VeilarboppfolgingClient
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 import org.mockito.kotlin.mock
@@ -18,7 +20,8 @@ class InnsynServiceTest {
         .disable(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES)
         .build()
     private val aoKontorClient = mock<AoKontorClient>()
-    private val innsynService = InnsynService(aoKontorClient)
+    private val veilarboppfolgingClient = mock<VeilarboppfolgingClient>()
+    private val innsynService = InnsynService(aoKontorClient, veilarboppfolgingClient)
 
     @Test
     fun testHentInnsynsdataFraAoKontor() {
