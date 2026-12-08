@@ -37,7 +37,7 @@ class VeilarboppfolgingClient(
         )
         val body = objectMapper.writeValueAsString(innsynRequest).toRequestBody(mediaTypeJson)
         val request: Request = Request.Builder()
-            .url("$baseUrl/api/admin/innsyn")
+            .url("$baseUrl/veilarboppfolging/api/admin/innsyn")
             .addHeader("Authorization", "Bearer ${exchangeToken(token)}")
             .post(body)
             .build()
