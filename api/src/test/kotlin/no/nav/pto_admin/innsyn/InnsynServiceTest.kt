@@ -1,24 +1,16 @@
 package no.nav.pto_admin.innsyn
 
+import no.nav.common.json.JsonUtils
 import no.nav.pto_admin.innsyn.client.AoKontorClient
 import no.nav.pto_admin.innsyn.client.VeilarboppfolgingClient
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 import org.mockito.kotlin.mock
 import org.mockito.kotlin.whenever
-import tools.jackson.databind.DeserializationFeature
-import tools.jackson.databind.cfg.DateTimeFeature
-import tools.jackson.databind.json.JsonMapper
-import tools.jackson.module.kotlin.KotlinModule
 
 class InnsynServiceTest {
     private val fnr = "12345678910"
     private val token = "dummy-token"
-    private val objectMapper: JsonMapper = JsonMapper.builder()
-        .addModule(KotlinModule.Builder().build())
-        .disable(DateTimeFeature.WRITE_DATES_AS_TIMESTAMPS)
-        .disable(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES)
-        .build()
     private val aoKontorClient = mock<AoKontorClient>()
     private val veilarboppfolgingClient = mock<VeilarboppfolgingClient>()
     private val innsynService = InnsynService(aoKontorClient, veilarboppfolgingClient)
@@ -170,6 +162,6 @@ class InnsynServiceTest {
               ]
             }
         """.trimIndent()
-        return objectMapper.readValue(response, BrukerdataUttrekk::class.java)
+        return JsonUtils.fromJson(response, BrukerdataUttrekk::class.java)
     }
 }
