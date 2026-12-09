@@ -1,5 +1,6 @@
 package no.nav.pto_admin.innsyn
 
+import java.time.LocalDate
 import no.nav.common.auth.context.AuthContext
 import org.springframework.http.ContentDisposition
 import org.springframework.http.HttpHeaders
@@ -32,6 +33,21 @@ class InnsynController(
             }
             .map { fil -> excelfilResponse(fil, Kildesystem.AO_KONTOR.filnavn) }
 
+    @PostMapping("/veilarboppfolging")
+    fun hentInnsynsdataFraVeilarboppfolging(@RequestBody request: InnsynRequestMedPeriode): Mono<ResponseEntity<ByteArray>> =
+        getTokenFromContext()
+            .publishOn(Schedulers.boundedElastic())
+            .map { token ->
+                innsynService.hentInnsynsdata(
+                    ident = request.fnr,
+                    token = token,
+                    kildesystem = Kildesystem.VEILARBOPPFOLGING,
+                    fraDato = request.fraDato,
+                    tilDato = request.tilDato,
+                )
+            }
+            .map { fil -> excelfilResponse(fil, Kildesystem.VEILARBOPPFOLGING.filnavn) }
+
     private fun excelfilResponse(fil: ByteArray, filnavn: String): ResponseEntity<ByteArray> =
         ResponseEntity.ok()
             .header(
@@ -49,6 +65,12 @@ class InnsynController(
         }
 
     data class InnsynRequest(val ident: String)
+
+    data class InnsynRequestMedPeriode(
+        val fnr: String,
+        val fraDato: LocalDate?,
+        val tilDato: LocalDate?,
+    )
 
     companion object {
         private val EXCEL_MEDIA_TYPE =

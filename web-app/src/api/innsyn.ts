@@ -29,6 +29,36 @@ export async function hentInnsynsfilAoKontor(ident: string): Promise<Fil> {
 	};
 }
 
+export interface InnsynRequestMedPeriode {
+	fnr: string;
+	fraDato: string | null;
+	tilDato: string | null;
+}
+
+export async function hentInnsynsfilVeilarboppfolging(
+	fnr: string,
+	fraDato: string | null,
+	tilDato: string | null
+): Promise<Fil> {
+	const request: InnsynRequestMedPeriode = { fnr, fraDato, tilDato };
+	const response = await fetch('/api/innsyn/veilarboppfolging', {
+		method: 'POST',
+		credentials: 'include',
+		headers: {
+			'Nav-Consumer-Id': 'poao-admin',
+			'Content-Type': 'application/json'
+		},
+		body: JSON.stringify(request)
+	});
+	if (!response.ok) {
+		throw await parseHttpError(response);
+	}
+	return {
+		blob: await response.blob(),
+		filnavn: filnavnFraHeader(response.headers.get('content-disposition')) ?? 'innsyn-veilarboppfolging.xlsx'
+	};
+}
+
 export function lastNedFil({ blob, filnavn }: Fil) {
 	const url = URL.createObjectURL(blob);
 	const lenke = document.createElement('a');

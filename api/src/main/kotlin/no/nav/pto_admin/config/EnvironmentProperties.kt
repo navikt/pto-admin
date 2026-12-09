@@ -11,4 +11,5 @@ data class EnvironmentProperties (
     var naisAadClientId: String = "",
     var aoKontorUrl: String = "",
     var aoKontorScope: String = "",
+    var veilarboppfolgingUrl: String = "",
 )
