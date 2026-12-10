@@ -12,6 +12,7 @@ import {
 	hovedindekseringNyttAlias,
 	indekserAktoer,
 	indekserFnr,
+	portefoljeindeksering,
 	JobId
 } from '../../api';
 import { errorToast, successToast } from '../../utils/toast-utils';
@@ -26,6 +27,7 @@ import {
 	DatePicker,
 	Radio,
 	RadioGroup,
+	Switch,
 	Textarea,
 	TextField,
 	useDatepicker
@@ -61,6 +63,7 @@ export function Veilarbportefolje() {
 				beskrivelse="Oppdaterer alle brukere i opensearch. Tar ca 20 min i produksjon."
 				request={hovedindeksering}
 			/>
+			<Portefoljeindeksering />
 			<AdminKnapp
 				tittel="Hovedindeksering: Nytt alias"
 				beskrivelse="Skriver alle brukere til en ny indeks.
@@ -175,6 +178,60 @@ function AdminKnapp(props: AdminKnappProps) {
 			</Card>
 
 			<BekreftModal action={handleAdminResponse} isOpen={isOpen} setOpen={setOpen} description={props.tittel} />
+		</>
+	);
+}
+
+function Portefoljeindeksering() {
+	const [dryRun, setDryRun] = useState(true);
+	const [jobId, setJobId] = useState<JobId | undefined>(undefined);
+	const [isOpen, setOpen] = useState(false);
+	const [isSubmitting, setIsSubmitting] = useState(false);
+
+	const handleAdminResponse = async () => {
+		if (isSubmitting) return;
+		setIsSubmitting(true);
+		try {
+			const response = await portefoljeindeksering(dryRun);
+			setJobId(response.data);
+			successToast('Porteføljeindeksering er startet');
+		} catch {
+			errorToast('Klarte ikke å starte porteføljeindeksering');
+		} finally {
+			setIsSubmitting(false);
+		}
+	};
+
+	const bekreftelsesbeskrivelse = dryRun
+		? 'Prøvekjøring starter porteføljeindeksering og oppdaterer jobbstatus, men skriver ikke til OpenSearch.'
+		: 'Vanlig kjøring starter porteføljeindeksering og skriver til OpenSearch.';
+
+	return (
+		<>
+			<Card title="Porteføljeindeksering" className="veilarbportefolje-card">
+				<BodyShort className="blokk-xxs">
+					Prøvekjøring oppdaterer jobbstatus, men skriver ikke til OpenSearch.
+				</BodyShort>
+				<Switch checked={dryRun} disabled={isSubmitting} onChange={event => setDryRun(event.target.checked)}>
+					Prøvekjøring
+				</Switch>
+				{jobId && (
+					<Alert size="small" variant="success" inline>
+						Jobb startet med jobbreferanse: {jobId}
+					</Alert>
+				)}
+				<br />
+				<Button className="veilarbportefolje-knapp" disabled={isSubmitting} onClick={() => setOpen(true)}>
+					Porteføljeindeksering
+				</Button>
+			</Card>
+
+			<BekreftModal
+				action={handleAdminResponse}
+				isOpen={isOpen}
+				setOpen={setOpen}
+				description={bekreftelsesbeskrivelse}
+			/>
 		</>
 	);
 }
