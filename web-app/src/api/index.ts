@@ -245,6 +245,12 @@ export function hovedindeksering(): Promise<{ data: JobId }> {
 	return fetchInstance.post(`/api/admin/veilarbportefolje/indeks/AlleBrukere`);
 }
 
+export function portefoljeindeksering(dryRun: boolean): Promise<{ data: JobId }> {
+	return fetchInstance.post(
+		`/api/admin/veilarbportefolje/indeks/portefoljeindeksering?dryRun=${String(dryRun)}`
+	);
+}
+
 export function hovedindekseringNyttAlias(): Promise<{ data: JobId }> {
 	return fetchInstance.post(`/api/admin/veilarbportefolje/indeks/AlleBrukereNyIndex`);
 }

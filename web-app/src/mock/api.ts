@@ -213,6 +213,10 @@ export const handlers: RequestHandler[] = [
 		await delay(DEFAULT_DELAY_MILLISECONDS);
 		return HttpResponse.json(window.crypto.randomUUID());
 	}),
+	http.post(`/api/admin/veilarbportefolje/indeks/portefoljeindeksering`, async () => {
+		await delay(DEFAULT_DELAY_MILLISECONDS);
+		return HttpResponse.text(window.crypto.randomUUID());
+	}),
 	http.post(`/api/admin/veilarbportefolje/opensearch/createindex`, async () => {
 		await delay(DEFAULT_DELAY_MILLISECONDS);
 		return HttpResponse.json('index-001');
