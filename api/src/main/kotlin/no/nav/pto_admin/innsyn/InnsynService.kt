@@ -3,6 +3,7 @@ package no.nav.pto_admin.innsyn
 import java.io.ByteArrayOutputStream
 import java.time.LocalDate
 import no.nav.pto_admin.innsyn.client.AoKontorClient
+import no.nav.pto_admin.innsyn.client.VeilarbdialogClient
 import no.nav.pto_admin.innsyn.client.VeilarboppfolgingClient
 import org.apache.poi.ss.usermodel.Sheet
 import org.apache.poi.ss.util.WorkbookUtil
@@ -16,6 +17,7 @@ import tools.jackson.databind.node.ArrayNode
 class InnsynService(
     private val aoKontorClient: AoKontorClient,
     private val veilarboppfolgingClient: VeilarboppfolgingClient,
+    private val veilarbdialogClient: VeilarbdialogClient
 ) {
     private val log = LoggerFactory.getLogger(this::class.java)
 
@@ -33,6 +35,12 @@ class InnsynService(
                 token = token,
             )
             Kildesystem.VEILARBOPPFOLGING -> veilarboppfolgingClient.hentInnsynsdata(
+                fnr = ident,
+                token = token,
+                fraDato = fraDato,
+                tilDato = tilDato,
+            )
+            Kildesystem.VEILARBDIALOG -> veilarbdialogClient.hentInnsynsdata(
                 fnr = ident,
                 token = token,
                 fraDato = fraDato,

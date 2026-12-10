@@ -1,6 +1,6 @@
 import React from 'react';
 import {BodyLong, Heading} from '@navikt/ds-react';
-import {hentInnsynsfilAoKontor, hentInnsynsfilVeilarboppfolging} from '../../api/innsyn';
+import {hentInnsynsfilAoKontor, hentInnsynsfilVeilarbdialog, hentInnsynsfilVeilarboppfolging} from '../../api/innsyn';
 import { InnsynCard } from './InnsynCard';
 import { InnsynCardMedPeriode } from './InnsynCardMedPeriode';
 
@@ -21,6 +21,11 @@ export function Innsyn() {
 					tittel="Veilarboppfølging"
 					beskrivelse="Last ned innsynsdata fra veilarboppfølging."
 					hentFil={hentInnsynsfilVeilarboppfolging}
+				/>
+				<InnsynCardMedPeriode
+					tittel="Veilarbdialog"
+					beskrivelse="Last ned innsynsdata fra veilarbdialog."
+					hentFil={hentInnsynsfilVeilarbdialog}
 				/>
 			</div>
 		</div>
