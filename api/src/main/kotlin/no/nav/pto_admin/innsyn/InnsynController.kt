@@ -63,6 +63,21 @@ class InnsynController(
             }
             .map { fil -> excelfilResponse(fil, Kildesystem.VEILARBDIALOG.filnavn) }
 
+    @PostMapping("/veilarbaktivitet")
+    fun hentInnsynsdataFraVeilarbaktivitet(@RequestBody request: InnsynRequestMedPeriode): Mono<ResponseEntity<ByteArray>> =
+        getTokenFromContext()
+            .publishOn(Schedulers.boundedElastic())
+            .map { token ->
+                innsynService.hentInnsynsdata(
+                    ident = request.fnr,
+                    token = token,
+                    kildesystem = Kildesystem.VEILARBAKTIVITET,
+                    fraDato = request.fraDato,
+                    tilDato = request.tilDato,
+                )
+            }
+            .map { fil -> excelfilResponse(fil, Kildesystem.VEILARBAKTIVITET.filnavn) }
+
     private fun excelfilResponse(fil: ByteArray, filnavn: String): ResponseEntity<ByteArray> =
         ResponseEntity.ok()
             .header(

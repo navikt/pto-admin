@@ -13,4 +13,5 @@ data class EnvironmentProperties (
     var aoKontorScope: String = "",
     var veilarboppfolgingUrl: String = "",
     var veilarbdialogUrl: String = "",
+    var veilarbaktivitetUrl: String = "",
 )

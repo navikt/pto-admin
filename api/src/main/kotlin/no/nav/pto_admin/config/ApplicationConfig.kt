@@ -11,6 +11,7 @@ import no.nav.poao_tilgang.client.PoaoTilgangCachedClient
 import no.nav.poao_tilgang.client.PoaoTilgangClient
 import no.nav.poao_tilgang.client.PoaoTilgangHttpClient
 import no.nav.pto_admin.innsyn.client.AoKontorClient
+import no.nav.pto_admin.innsyn.client.VeilarbaktivitetClient
 import no.nav.pto_admin.innsyn.client.VeilarbdialogClient
 import no.nav.pto_admin.innsyn.client.VeilarboppfolgingClient
 import no.nav.pto_admin.utils.AppName
@@ -152,6 +153,18 @@ class ApplicationConfig {
         return VeilarbdialogClient(
             baseUrl = properties.veilarbdialogUrl,
             exchangeToken = { token: String -> azureOboTokenProvider.getOboToken(AppName.VEILARBDIALOG, token) },
+            httpClient = RestClient.baseClient(),
+        )
+    }
+
+    @Bean
+    fun veilarbaktivitetClient(
+        properties: EnvironmentProperties,
+        azureOboTokenProvider: AzureOboTokenProvider
+    ): VeilarbaktivitetClient {
+        return VeilarbaktivitetClient(
+            baseUrl = properties.veilarbaktivitetUrl,
+            exchangeToken = { token: String -> azureOboTokenProvider.getOboToken(AppName.VEILARBAKTIVITET, token) },
             httpClient = RestClient.baseClient(),
         )
     }

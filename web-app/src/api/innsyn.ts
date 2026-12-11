@@ -83,6 +83,30 @@ export async function hentInnsynsfilVeilarbdialog(
 	};
 }
 
+export async function hentInnsynsfilVeilarbaktivitet(
+	fnr: string,
+	fraDato: string | null,
+	tilDato: string | null
+): Promise<Fil> {
+	const request: InnsynRequestMedPeriode = { fnr, fraDato, tilDato };
+	const response = await fetch('/api/innsyn/veilarbaktivitet', {
+		method: 'POST',
+		credentials: 'include',
+		headers: {
+			'Nav-Consumer-Id': 'poao-admin',
+			'Content-Type': 'application/json'
+		},
+		body: JSON.stringify(request)
+	});
+	if (!response.ok) {
+		throw await parseHttpError(response);
+	}
+	return {
+		blob: await response.blob(),
+		filnavn: filnavnFraHeader(response.headers.get('content-disposition')) ?? 'innsyn-veilarbaktivitet.xlsx'
+	};
+}
+
 export function lastNedFil({ blob, filnavn }: Fil) {
 	const url = URL.createObjectURL(blob);
 	const lenke = document.createElement('a');
