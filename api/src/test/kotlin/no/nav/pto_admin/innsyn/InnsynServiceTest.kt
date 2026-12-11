@@ -2,6 +2,7 @@ package no.nav.pto_admin.innsyn
 
 import no.nav.common.json.JsonUtils
 import no.nav.pto_admin.innsyn.client.AoKontorClient
+import no.nav.pto_admin.innsyn.client.VeilarbaktivitetClient
 import no.nav.pto_admin.innsyn.client.VeilarbdialogClient
 import no.nav.pto_admin.innsyn.client.VeilarboppfolgingClient
 import org.junit.jupiter.api.Assertions.assertTrue
@@ -15,7 +16,8 @@ class InnsynServiceTest {
     private val aoKontorClient = mock<AoKontorClient>()
     private val veilarboppfolgingClient = mock<VeilarboppfolgingClient>()
     private val veilarbdialogClient = mock<VeilarbdialogClient>()
-    private val innsynService = InnsynService(aoKontorClient, veilarboppfolgingClient, veilarbdialogClient)
+    private val veilarbaktivitetClient = mock<VeilarbaktivitetClient>()
+    private val innsynService = InnsynService(aoKontorClient, veilarboppfolgingClient, veilarbdialogClient, veilarbaktivitetClient)
 
     @Test
     fun testHentInnsynsdataFraAoKontor() {

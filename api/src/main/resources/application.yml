@@ -107,3 +107,4 @@ app:
     aoKontorScope: ${AO_OPPFOLGINGSKONTOR_SCOPE}
     veilarboppfolgingUrl: ${VEILARBOPPFOLGING_ADMIN_API_URL}
     veilarbdialogUrl: ${VEILARBDIALOG_ADMIN_API_URL}
+    veilarbaktivitetUrl: ${VEILARBAKTIVITET_ADMIN_API_URL}
