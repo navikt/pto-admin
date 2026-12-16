@@ -1,6 +1,7 @@
 package no.nav.pto_admin.config
 
 import no.nav.common.auth.oidc.filter.AzureAdUserRoleResolver
+import no.nav.pto_admin.auth.GruppeTilgang
 import no.nav.pto_admin.auth.OicdAuthFilter
 import no.nav.pto_admin.auth.OidcAuthenticator
 import no.nav.pto_admin.auth.OidcAuthenticatorConfig
@@ -27,7 +28,14 @@ class FilterConfig: WebFluxConfigurer {
         val naisAzureAdConfig = naisAzureAdConfig(properties)
         val config = OidcAuthenticator.fromConfigs(naisAzureAdConfig)
         val excludePathPattern = PathPatternParser().parse("/internal/**")
-        val authenticationFilter = OicdAuthFilter(config, excludePathPattern)
-        return authenticationFilter
+        return OicdAuthFilter(config, excludePathPattern, gruppeTilgang(properties))
+    }
+
+    private fun gruppeTilgang(properties: EnvironmentProperties): GruppeTilgang? {
+        if (properties.poaoAdminGruppeId.isBlank()) return null
+        return GruppeTilgang(
+            poaoAdminGruppeId = properties.poaoAdminGruppeId,
+            innsynGruppeId = properties.innsynGruppeId,
+        )
     }
 }

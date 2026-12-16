@@ -1,6 +1,5 @@
 package no.nav.pto_admin.auth
 
-import com.nimbusds.jose.proc.BadJOSEException
 import com.nimbusds.jwt.JWT
 import com.nimbusds.jwt.JWTClaimsSet
 import com.nimbusds.jwt.PlainJWT
@@ -160,6 +159,71 @@ class OicdAuthFilterTest {
         assertEquals(HttpStatus.UNAUTHORIZED, exchange.response.statusCode)
     }
 
+    @Test
+    fun filter_gir_full_tilgang_til_alle_stier() {
+        val (chain, _) = kjorMedGrupper("/api/tilgang/sjekk", listOf(POAO_ADMIN_GRUPPE))
+
+        assertTrue(chain.wasCalled)
+        assertNotNull(chain.capturedAuthContext)
+    }
+
+    @Test
+    fun filter_gir_innsynsgruppe_tilgang_til_innsyn() {
+        val (chain, _) = kjorMedGrupper("/api/innsyn/aokontor", listOf(INNSYN_GRUPPE))
+
+        assertTrue(chain.wasCalled)
+    }
+
+    @Test
+    fun filter_gir_innsynsgruppe_tilgang_til_auth_me() {
+        val (chain, _) = kjorMedGrupper("/api/auth/me", listOf(INNSYN_GRUPPE))
+
+        assertTrue(chain.wasCalled)
+    }
+
+    @Test
+    fun filter_avviser_innsynsgruppe_utenfor_innsyn() {
+        val (chain, exchange) = kjorMedGrupper("/api/veilarboppfolging/noe", listOf(INNSYN_GRUPPE))
+
+        assertFalse(chain.wasCalled)
+        assertEquals(HttpStatus.FORBIDDEN, exchange.response.statusCode)
+    }
+
+    @Test
+    fun filter_gir_full_tilgang_ved_medlemskap_i_begge_grupper() {
+        val (chain, _) = kjorMedGrupper("/api/veilarboppfolging/noe", listOf(INNSYN_GRUPPE, POAO_ADMIN_GRUPPE))
+
+        assertTrue(chain.wasCalled)
+    }
+
+    @Test
+    fun filter_avviser_bruker_uten_gruppe() {
+        val (chain, exchange) = kjorMedGrupper("/api/innsyn/aokontor", emptyList())
+
+        assertFalse(chain.wasCalled)
+        assertEquals(HttpStatus.FORBIDDEN, exchange.response.statusCode)
+    }
+
+    private fun kjorMedGrupper(path: String, grupper: List<String>): Pair<CapturingWebFilterChain, MockServerWebExchange> {
+        val chain = CapturingWebFilterChain()
+        val setup = authenticator(
+            clientIds = listOf("expected-client"),
+            token = jwtWithAudience("expected-client", grupper),
+        )
+        val filter = OicdAuthFilter(
+            oidcAuthenticators = listOf(setup.oidcAuthenticator),
+            excludePathPattern = PathPatternParser().parse("/internal/**"),
+            gruppeTilgang = GruppeTilgang(POAO_ADMIN_GRUPPE, INNSYN_GRUPPE),
+        )
+        val exchange = MockServerWebExchange.from(
+            MockServerHttpRequest.post(path).build()
+        )
+
+        filter.filter(exchange, chain).block()
+
+        return chain to exchange
+    }
+
     private fun authenticator(
         clientIds: List<String>,
         token: String?,
@@ -184,14 +248,20 @@ class OicdAuthFilterTest {
         )
     }
 
-    private fun jwtWithAudience(audience: String): String {
+    private fun jwtWithAudience(audience: String, grupper: List<String>? = null): String {
         val claims = JWTClaimsSet.Builder()
             .subject("test-user")
             .audience(audience)
             .expirationTime(Date.from(Instant.now().plusSeconds(3600)))
+            .apply { if (grupper != null) claim("groups", grupper) }
             .build()
 
         return PlainJWT(claims).serialize()
+    }
+
+    companion object {
+        private const val POAO_ADMIN_GRUPPE = "poao-admin-gruppe"
+        private const val INNSYN_GRUPPE = "innsyn-gruppe"
     }
 
     private data class AuthenticatorSetup(

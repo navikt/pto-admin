@@ -49,7 +49,8 @@ spec:
       allowAllUsers: false
       claims:
         groups:
-          - id: 4cef0954-8ed7-498b-ac14-41e197eb4050
+          - id: 4cef0954-8ed7-498b-ac14-41e197eb4050 # nais-team-poao
+          - id: 2789dd0c-0236-4cf4-85ee-c0f77c052b12 # 0000-GA-POL-innsyn
   accessPolicy:
     outbound:
       external:
@@ -82,6 +83,10 @@ spec:
           namespace: dab
 
   env:
+    - name: POAO_ADMIN_GRUPPE_ID
+      value: 4cef0954-8ed7-498b-ac14-41e197eb4050
+    - name: INNSYN_GRUPPE_ID
+      value: 2789dd0c-0236-4cf4-85ee-c0f77c052b12
     - name: VEILARBVEDTAKSSTOTTE_ADMIN_API_URL
       value: http://veilarbvedtaksstotte.obo
     - name: VEILARBOPPFOLGING_ADMIN_API_URL
