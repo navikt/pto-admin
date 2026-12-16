@@ -90,12 +90,6 @@ export function HentAvslutningsstatusCard() {
 												</Table.DataCell>
 											</Table.Row>
 											<Table.Row key={periodeId}>
-												<Table.DataCell scope="row">Er ISERV</Table.DataCell>
-												<Table.DataCell>
-													<BooleanTag neutral value={item?.erIserv ?? false} />
-												</Table.DataCell>
-											</Table.Row>
-											<Table.Row key={periodeId}>
 												<Table.DataCell scope="row">
 													Er deltaker i ungdomsprogrammet
 												</Table.DataCell>
@@ -122,10 +116,6 @@ export function HentAvslutningsstatusCard() {
 														value={item?.harAktiveTiltaksdeltakelser ?? false}
 													/>
 												</Table.DataCell>
-											</Table.Row>
-											<Table.Row key={periodeId}>
-												<Table.DataCell scope="row">Inaktiveringsdato</Table.DataCell>
-												<Table.DataCell>{item?.inaktiveringsDato || 'null'}</Table.DataCell>
 											</Table.Row>
 										</Table.Body>
 									</Table>
