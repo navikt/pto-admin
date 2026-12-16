@@ -168,10 +168,8 @@ export const handlers: RequestHandler[] = [
 			[window.crypto.randomUUID()]: {
 				erArbeidssoeker: true,
 				erDeltakerIUngdomsprogrammet: false,
-				erIserv: false,
 				harAap: false,
 				harAktiveTiltaksdeltakelser: false,
-				inaktiveringsDato: '12-12-12',
 				kanAvslutte: false,
 				underKvp: false,
 				underOppfolging: false
@@ -179,10 +177,8 @@ export const handlers: RequestHandler[] = [
 			[window.crypto.randomUUID()]: {
 				erArbeidssoeker: false,
 				erDeltakerIUngdomsprogrammet: false,
-				erIserv: false,
 				harAap: true,
 				harAktiveTiltaksdeltakelser: false,
-				inaktiveringsDato: null,
 				kanAvslutte: false,
 				underKvp: false,
 				underOppfolging: true
