@@ -108,3 +108,5 @@ app:
     veilarboppfolgingUrl: ${VEILARBOPPFOLGING_ADMIN_API_URL}
     veilarbdialogUrl: ${VEILARBDIALOG_ADMIN_API_URL}
     veilarbaktivitetUrl: ${VEILARBAKTIVITET_ADMIN_API_URL}
+    poaoAdminGruppeId: ${POAO_ADMIN_GRUPPE_ID:}
+    innsynGruppeId: ${INNSYN_GRUPPE_ID:}
