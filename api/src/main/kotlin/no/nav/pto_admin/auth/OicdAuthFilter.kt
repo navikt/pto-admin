@@ -22,6 +22,7 @@ import java.text.ParseException
 class OicdAuthFilter(
     private val oidcAuthenticators: List<OidcAuthenticator>,
     private val excludePathPattern: PathPattern,
+    private val gruppeTilgang: GruppeTilgang? = null,
 ): WebFilter {
 
     override fun filter(
@@ -53,6 +54,13 @@ class OicdAuthFilter(
                     val userRole = authenticator.config.userRoleResolver.resolve(jwtToken.jwtClaimsSet)
                     if (userRole == null) {
                         throw UserRoleNullException()
+                    }
+
+                    val path = request.path.pathWithinApplication()
+                    if (gruppeTilgang != null && !gruppeTilgang.harTilgang(path, jwtToken.jwtClaimsSet)) {
+                        logger.warn("Bruker mangler gruppetilgang til ${path.value()}")
+                        response.statusCode = HttpStatus.FORBIDDEN
+                        return Mono.empty()
                     }
 
                     val authContext = AuthContext(userRole, jwtToken)

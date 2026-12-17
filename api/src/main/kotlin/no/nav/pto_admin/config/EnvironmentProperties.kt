@@ -5,8 +5,8 @@ import org.springframework.boot.context.properties.ConfigurationProperties
 @ConfigurationProperties(prefix = "app.env")
 data class EnvironmentProperties (
     var allowedAdminUsers: String = "",
-	var poaoTilgangUrl: String = "",
-	var poaoTilgangScope: String = "",
+    var poaoTilgangUrl: String = "",
+    var poaoTilgangScope: String = "",
     var naisAadDiscoveryUrl: String = "",
     var naisAadClientId: String = "",
     var aoKontorUrl: String = "",
@@ -14,4 +14,6 @@ data class EnvironmentProperties (
     var veilarboppfolgingUrl: String = "",
     var veilarbdialogUrl: String = "",
     var veilarbaktivitetUrl: String = "",
+    var poaoAdminGruppeId: String = "",
+    var innsynGruppeId: String = "",
 )
