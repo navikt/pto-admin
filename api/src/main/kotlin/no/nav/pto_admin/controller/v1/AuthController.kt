@@ -12,10 +12,10 @@ class AuthController(val authService: AuthService) {
 
     @GetMapping("/me")
     fun me(): Mono<User> {
-        return authService.hentInnloggetBrukerNavn()
-            .map { User(navn = it) }
+        return Mono.zip(authService.hentInnloggetBrukerNavn(), authService.harFullTilgang())
+            .map { User(navn = it.t1, harFullTilgang = it.t2) }
     }
 
-    data class User(val navn: String)
+    data class User(val navn: String, val harFullTilgang: Boolean)
 
 }

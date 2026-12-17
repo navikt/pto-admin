@@ -24,18 +24,17 @@ class FilterConfig: WebFluxConfigurer {
     }
 
     @Bean
-    fun customFilter(properties: EnvironmentProperties): WebFilter {
-        val naisAzureAdConfig = naisAzureAdConfig(properties)
-        val config = OidcAuthenticator.fromConfigs(naisAzureAdConfig)
-        val excludePathPattern = PathPatternParser().parse("/internal/**")
-        return OicdAuthFilter(config, excludePathPattern, gruppeTilgang(properties))
-    }
-
-    private fun gruppeTilgang(properties: EnvironmentProperties): GruppeTilgang? {
-        if (properties.poaoAdminGruppeId.isBlank()) return null
-        return GruppeTilgang(
+    fun gruppeTilgang(properties: EnvironmentProperties): GruppeTilgang =
+        GruppeTilgang(
             poaoAdminGruppeId = properties.poaoAdminGruppeId,
             innsynGruppeId = properties.innsynGruppeId,
         )
+
+    @Bean
+    fun customFilter(properties: EnvironmentProperties, gruppeTilgang: GruppeTilgang): WebFilter {
+        val naisAzureAdConfig = naisAzureAdConfig(properties)
+        val config = OidcAuthenticator.fromConfigs(naisAzureAdConfig)
+        val excludePathPattern = PathPatternParser().parse("/internal/**")
+        return OicdAuthFilter(config, excludePathPattern, gruppeTilgang)
     }
 }

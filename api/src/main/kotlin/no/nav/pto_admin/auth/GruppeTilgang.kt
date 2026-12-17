@@ -10,15 +10,26 @@ class GruppeTilgang(
     private val innsynGruppeId: String,
 ) {
     private val innsynStier: List<PathPattern> = listOf(
-        PathPatternParser().parse("/api/innsyn/**"),
-        PathPatternParser().parse("/api/auth/me"),
-    )
+        "/",
+        "/index.html",
+        "/assets/**",
+        "/favicon.ico",
+        "/manifest.json",
+        "/api/innsyn/**",
+        "/api/auth/me",
+    ).map { PathPatternParser().parse(it) }
+
+    private val erAktivert: Boolean = poaoAdminGruppeId.isNotBlank()
 
     fun harTilgang(path: PathContainer, claims: JWTClaimsSet): Boolean {
-        val grupper = claims.getStringListClaim("groups") ?: emptyList()
-
-        if (poaoAdminGruppeId in grupper) return true
-        if (innsynGruppeId in grupper) return innsynStier.any { it.matches(path) }
+        if (harFullTilgang(claims)) return true
+        if (innsynGruppeId in grupper(claims)) return innsynStier.any { it.matches(path) }
         return false
     }
+
+    fun harFullTilgang(claims: JWTClaimsSet): Boolean =
+        !erAktivert || poaoAdminGruppeId in grupper(claims)
+
+    private fun grupper(claims: JWTClaimsSet): List<String> =
+        claims.getStringListClaim("groups") ?: emptyList()
 }
