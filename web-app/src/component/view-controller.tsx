@@ -6,9 +6,15 @@ import { Veilarbportefolje } from '../view/veilarbportefolje/veilarbportefolje';
 import { TeamDabOppfolgingView } from '../view/teamDab/TeamDabOppfolgingView';
 import { Vedtaksstotte } from '../view/vedtaksstotte/vedtaksstotte';
 import {Innsyn} from "../view/innsyn/Innsyn";
+import { useAppStore } from '../store/app-store';
 
 export function ViewController() {
 	const { view } = useViewStore();
+	const { loggedInUser } = useAppStore();
+
+	if (!loggedInUser?.harFullTilgang) {
+		return <Innsyn />;
+	}
 
 	switch (view) {
 		case ViewType.VEDTAKSSTOTTE:

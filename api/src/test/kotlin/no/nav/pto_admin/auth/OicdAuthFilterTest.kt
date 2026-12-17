@@ -182,6 +182,23 @@ class OicdAuthFilterTest {
     }
 
     @Test
+    fun filter_gir_innsynsgruppe_tilgang_til_frontend() {
+        listOf("/", "/index.html", "/assets/index-abc123.js", "/favicon.ico", "/manifest.json").forEach { path ->
+            val (chain, _) = kjorMedGrupper(path, listOf(INNSYN_GRUPPE))
+
+            assertTrue(chain.wasCalled, "Forventet tilgang til $path")
+        }
+    }
+
+    @Test
+    fun filter_avviser_innsynsgruppe_for_admin_proxy() {
+        val (chain, exchange) = kjorMedGrupper("/api/admin/veilarboppfolging/noe", listOf(INNSYN_GRUPPE))
+
+        assertFalse(chain.wasCalled)
+        assertEquals(HttpStatus.FORBIDDEN, exchange.response.statusCode)
+    }
+
+    @Test
     fun filter_avviser_innsynsgruppe_utenfor_innsyn() {
         val (chain, exchange) = kjorMedGrupper("/api/veilarboppfolging/noe", listOf(INNSYN_GRUPPE))
 

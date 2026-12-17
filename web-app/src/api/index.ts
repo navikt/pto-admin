@@ -109,6 +109,7 @@ interface TilgangResponse {
 
 export interface User {
 	navn: string;
+	harFullTilgang: boolean;
 }
 
 export function me(): Promise<{ data: User }> {

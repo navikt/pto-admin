@@ -63,7 +63,8 @@ export const handlers: RequestHandler[] = [
 	http.get('/api/auth/me', async () => {
 		await delay(DEFAULT_DELAY_MILLISECONDS);
 		return HttpResponse.json({
-			navn: 'Test Testersen'
+			navn: 'Test Testersen',
+			harFullTilgang: true
 		});
 	}),
 
