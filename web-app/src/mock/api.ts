@@ -63,7 +63,8 @@ export const handlers: RequestHandler[] = [
 	http.get('/api/auth/me', async () => {
 		await delay(DEFAULT_DELAY_MILLISECONDS);
 		return HttpResponse.json({
-			navn: 'Test Testersen'
+			navn: 'Test Testersen',
+			harFullTilgang: true
 		});
 	}),
 
@@ -168,24 +169,22 @@ export const handlers: RequestHandler[] = [
 			[window.crypto.randomUUID()]: {
 				erArbeidssoeker: true,
 				erDeltakerIUngdomsprogrammet: false,
-				erIserv: false,
 				harAap: false,
 				harAktiveTiltaksdeltakelser: false,
-				inaktiveringsDato: '12-12-12',
 				kanAvslutte: false,
 				underKvp: false,
-				underOppfolging: false
+				underOppfolging: false,
+				erSykmeldtUtenArbeidsgiver: false
 			} as AvslutningsStatusDto,
 			[window.crypto.randomUUID()]: {
 				erArbeidssoeker: false,
 				erDeltakerIUngdomsprogrammet: false,
-				erIserv: false,
 				harAap: true,
 				harAktiveTiltaksdeltakelser: false,
-				inaktiveringsDato: null,
 				kanAvslutte: false,
 				underKvp: false,
-				underOppfolging: true
+				underOppfolging: true,
+				erSykmeldtUtenArbeidsgiver: false
 			} as AvslutningsStatusDto
 		});
 	}),

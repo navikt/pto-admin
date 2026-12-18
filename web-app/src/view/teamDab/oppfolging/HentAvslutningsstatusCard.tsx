@@ -64,8 +64,8 @@ export function HentAvslutningsstatusCard() {
 											<Table.Row key={periodeId}>
 												<Table.DataCell scope="row">Kan avslutte</Table.DataCell>
 												<Table.DataCell>
-													{item?.kanAvslutte ? (
-														<BooleanTag value={item?.kanAvslutte} />
+													{typeof item?.kanAvslutte === 'boolean' ? (
+														<BooleanTag value={item.kanAvslutte} />
 													) : (
 														'null'
 													)}
@@ -74,33 +74,19 @@ export function HentAvslutningsstatusCard() {
 											<Table.Row key={periodeId}>
 												<Table.DataCell scope="row">Under oppfølging</Table.DataCell>
 												<Table.DataCell>
-													{item?.underOppfolging ? (
-														<BooleanTag value={item?.underOppfolging} />
-													) : (
-														'null'
-													)}
+													<BooleanTag value={item?.underOppfolging ?? false} />
 												</Table.DataCell>
 											</Table.Row>
 											<Table.Row key={periodeId}>
 												<Table.DataCell scope="row">Er arbeidssøker</Table.DataCell>
 												<Table.DataCell>
-													{item?.erArbeidssoeker ? (
-														<BooleanTag value={item?.erArbeidssoeker} />
-													) : (
-														'null'
-													)}
+													<BooleanTag noIsGood value={item?.erArbeidssoeker ?? false} />
 												</Table.DataCell>
 											</Table.Row>
 											<Table.Row key={periodeId}>
 												<Table.DataCell scope="row">Har AAP</Table.DataCell>
 												<Table.DataCell>
-													{item?.harAap ? <BooleanTag value={item?.harAap} /> : 'null'}
-												</Table.DataCell>
-											</Table.Row>
-											<Table.Row key={periodeId}>
-												<Table.DataCell scope="row">Er ISERV</Table.DataCell>
-												<Table.DataCell>
-													{item?.erIserv ? <BooleanTag value={item?.erIserv} /> : 'null'}
+													<BooleanTag noIsGood value={item?.harAap ?? false} />
 												</Table.DataCell>
 											</Table.Row>
 											<Table.Row key={periodeId}>
@@ -108,17 +94,16 @@ export function HentAvslutningsstatusCard() {
 													Er deltaker i ungdomsprogrammet
 												</Table.DataCell>
 												<Table.DataCell>
-													{item?.erDeltakerIUngdomsprogrammet ? (
-														<BooleanTag value={item?.erDeltakerIUngdomsprogrammet} />
-													) : (
-														'null'
-													)}
+													<BooleanTag
+														noIsGood
+														value={item?.erDeltakerIUngdomsprogrammet ?? false}
+													/>
 												</Table.DataCell>
 											</Table.Row>
 											<Table.Row key={periodeId}>
 												<Table.DataCell scope="row">Under KVP</Table.DataCell>
 												<Table.DataCell>
-													{item?.underKvp ? <BooleanTag value={item?.underKvp} /> : 'null'}
+													<BooleanTag noIsGood value={item?.underKvp ?? false} />
 												</Table.DataCell>
 											</Table.Row>
 											<Table.Row key={periodeId}>
@@ -126,16 +111,22 @@ export function HentAvslutningsstatusCard() {
 													Har aktive tiltaksdeltakelser
 												</Table.DataCell>
 												<Table.DataCell>
-													{item?.harAktiveTiltaksdeltakelser ? (
-														<BooleanTag value={item?.harAktiveTiltaksdeltakelser} />
-													) : (
-														'null'
-													)}
+													<BooleanTag
+														noIsGood
+														value={item?.harAktiveTiltaksdeltakelser ?? false}
+													/>
 												</Table.DataCell>
 											</Table.Row>
 											<Table.Row key={periodeId}>
-												<Table.DataCell scope="row">Inaktiveringsdato</Table.DataCell>
-												<Table.DataCell>{item?.inaktiveringsDato || 'null'}</Table.DataCell>
+												<Table.DataCell scope="row">
+													Er sykmeldt uten arbeidsgiver
+												</Table.DataCell>
+												<Table.DataCell>
+													<BooleanTag
+														noIsGood
+														value={item?.erSykmeldtUtenArbeidsgiver ?? false}
+													/>
+												</Table.DataCell>
 											</Table.Row>
 										</Table.Body>
 									</Table>

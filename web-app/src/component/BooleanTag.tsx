@@ -1,26 +1,16 @@
 import { Tag } from '@navikt/ds-react';
 import React from 'react';
 
-interface BooleanTagProps {
-	value: boolean;
-	noIsGood?: boolean | undefined;
-}
+type BooleanTagProps = { value: boolean } & (
+	{ noIsGood?: boolean | undefined; neutral?: never } | { neutral: true; noIsGood?: never }
+);
 
-export function BooleanTag({ value, noIsGood }: BooleanTagProps) {
+export function BooleanTag({ value, noIsGood, neutral }: BooleanTagProps) {
 	const text = value ? 'Ja' : 'Nei';
+	const isPositive = noIsGood ? !value : value;
+	const variant = neutral ? 'neutral-moderate' : isPositive ? 'success-moderate' : 'error-moderate';
 	return (
-		<Tag
-			size="small"
-			variant={
-				value
-					? noIsGood || false
-						? 'error-moderate'
-						: 'success-moderate'
-					: noIsGood
-						? 'success-moderate'
-						: 'error-moderate'
-			}
-		>
+		<Tag size="small" variant={variant}>
 			{text}
 		</Tag>
 	);

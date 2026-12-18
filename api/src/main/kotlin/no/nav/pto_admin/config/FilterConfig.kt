@@ -1,6 +1,7 @@
 package no.nav.pto_admin.config
 
 import no.nav.common.auth.oidc.filter.AzureAdUserRoleResolver
+import no.nav.pto_admin.auth.GruppeTilgang
 import no.nav.pto_admin.auth.OicdAuthFilter
 import no.nav.pto_admin.auth.OidcAuthenticator
 import no.nav.pto_admin.auth.OidcAuthenticatorConfig
@@ -23,11 +24,17 @@ class FilterConfig: WebFluxConfigurer {
     }
 
     @Bean
-    fun customFilter(properties: EnvironmentProperties): WebFilter {
+    fun gruppeTilgang(properties: EnvironmentProperties): GruppeTilgang =
+        GruppeTilgang(
+            poaoAdminGruppeId = properties.poaoAdminGruppeId,
+            innsynGruppeId = properties.innsynGruppeId,
+        )
+
+    @Bean
+    fun customFilter(properties: EnvironmentProperties, gruppeTilgang: GruppeTilgang): WebFilter {
         val naisAzureAdConfig = naisAzureAdConfig(properties)
         val config = OidcAuthenticator.fromConfigs(naisAzureAdConfig)
         val excludePathPattern = PathPatternParser().parse("/internal/**")
-        val authenticationFilter = OicdAuthFilter(config, excludePathPattern)
-        return authenticationFilter
+        return OicdAuthFilter(config, excludePathPattern, gruppeTilgang)
     }
 }

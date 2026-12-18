@@ -47,10 +47,9 @@ export function batchKandidatForUtmelding(input: { oppfolgingsperiodeIder: strin
 export interface AvslutningsStatusDto {
 	erArbeidssoeker: boolean;
 	erDeltakerIUngdomsprogrammet: boolean;
-	erIserv: boolean;
 	harAap: boolean;
 	harAktiveTiltaksdeltakelser: boolean;
-	inaktiveringsDato: string | null;
+	erSykmeldtUtenArbeidsgiver: boolean;
 	kanAvslutte: boolean;
 	underKvp: boolean;
 	underOppfolging: boolean;

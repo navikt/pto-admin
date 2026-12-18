@@ -6,6 +6,8 @@ import { BodyShort, Heading, Tabs } from '@navikt/ds-react';
 export function Navigation() {
 	const { loggedInUser } = useAppStore();
 	const { changeView, view } = useViewStore();
+	const harFullTilgang = loggedInUser?.harFullTilgang === true;
+	const valgtView = harFullTilgang ? view : ViewType.INNSYN;
 
 	return (
 		<header className="flex drop-shadow-xl flex-col bg-white flex-1 px-10">
@@ -15,13 +17,17 @@ export function Navigation() {
 				</Heading>
 				<BodyShort>{loggedInUser?.navn || ''}</BodyShort>
 			</div>
-			<Tabs value={view} onChange={value => changeView(value as ViewType)}>
+			<Tabs value={valgtView} onChange={value => changeView(value as ViewType)}>
 				<Tabs.List>
-					<Tabs.Tab value={ViewType.HOVEDSIDE} label="Hovedside" />
-					<Tabs.Tab value={ViewType.VEDTAKSSTOTTE} label="Vedtaksstøtte" />
-					<Tabs.Tab value={ViewType.REPUBLISERING_KAFKA} label="Republisering Kafka" />
-					<Tabs.Tab value={ViewType.VEILARBPORTEFOLJE} label="Veilarbportefolje" />
-					<Tabs.Tab value={ViewType.TEAM_DAB} label="Team DAB" />
+					{harFullTilgang && (
+						<>
+							<Tabs.Tab value={ViewType.HOVEDSIDE} label="Hovedside" />
+							<Tabs.Tab value={ViewType.VEDTAKSSTOTTE} label="Vedtaksstøtte" />
+							<Tabs.Tab value={ViewType.REPUBLISERING_KAFKA} label="Republisering Kafka" />
+							<Tabs.Tab value={ViewType.VEILARBPORTEFOLJE} label="Veilarbportefolje" />
+							<Tabs.Tab value={ViewType.TEAM_DAB} label="Team DAB" />
+						</>
+					)}
 					<Tabs.Tab value={ViewType.INNSYN} label="Innsyn" />
 				</Tabs.List>
 			</Tabs>
