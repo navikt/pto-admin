@@ -173,7 +173,8 @@ export const handlers: RequestHandler[] = [
 				harAktiveTiltaksdeltakelser: false,
 				kanAvslutte: false,
 				underKvp: false,
-				underOppfolging: false
+				underOppfolging: false,
+				erSykmeldtUtenArbeidsgiver: false
 			} as AvslutningsStatusDto,
 			[window.crypto.randomUUID()]: {
 				erArbeidssoeker: false,
@@ -182,7 +183,8 @@ export const handlers: RequestHandler[] = [
 				harAktiveTiltaksdeltakelser: false,
 				kanAvslutte: false,
 				underKvp: false,
-				underOppfolging: true
+				underOppfolging: true,
+				erSykmeldtUtenArbeidsgiver: false
 			} as AvslutningsStatusDto
 		});
 	}),

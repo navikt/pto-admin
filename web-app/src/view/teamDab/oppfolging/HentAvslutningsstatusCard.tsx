@@ -117,6 +117,17 @@ export function HentAvslutningsstatusCard() {
 													/>
 												</Table.DataCell>
 											</Table.Row>
+											<Table.Row key={periodeId}>
+												<Table.DataCell scope="row">
+													Er sykmeldt uten arbeidsgiver
+												</Table.DataCell>
+												<Table.DataCell>
+													<BooleanTag
+														noIsGood
+														value={item?.erSykmeldtUtenArbeidsgiver ?? false}
+													/>
+												</Table.DataCell>
+											</Table.Row>
 										</Table.Body>
 									</Table>
 								}

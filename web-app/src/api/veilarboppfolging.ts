@@ -49,6 +49,7 @@ export interface AvslutningsStatusDto {
 	erDeltakerIUngdomsprogrammet: boolean;
 	harAap: boolean;
 	harAktiveTiltaksdeltakelser: boolean;
+	erSykmeldtUtenArbeidsgiver: boolean;
 	kanAvslutte: boolean;
 	underKvp: boolean;
 	underOppfolging: boolean;
