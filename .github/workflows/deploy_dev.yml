@@ -21,8 +21,6 @@ jobs:
 
       - name: Build frontend assets
         uses: ./.github/actions/frontend-build
-        with:
-          reader-token: ${{ secrets.READER_TOKEN }}
 
       - name: Set up Java
         uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # ratchet:actions/setup-java@v6.3.0
