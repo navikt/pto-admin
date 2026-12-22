@@ -30,7 +30,7 @@
     "not op_mini all"
   ],
   "dependencies": {
-    "@microlink/react-json-view": "1.31.56",
+    "@microlink/react-json-view": "1.31.58",
     "@navikt/aksel-icons": "8.24.0",
     "@navikt/ds-css": "8.24.0",
     "@navikt/ds-react": "8.24.0",
@@ -47,22 +47,22 @@
     "react-toastify": "11.2.0",
     "tailwindcss": "4.3.5",
     "typescript": "7.0.2",
-    "vite": "8.4.1"
+    "vite": "8.4.3"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
-    "@types/react": "^19.3.3",
+    "@types/react": "^19.3.4",
     "@types/react-dom": "19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
-    "eslint": "^10.16.0",
-    "eslint-config-prettier": "^10.1.9",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.2.0",
     "eslint-plugin-react": "^7.37.5",
     "eslint-plugin-react-hooks": "^7.1.1",
     "husky": "9.1.7",
     "lint-staged": "17.7.0",
-    "msw": "3.0.10",
-    "prettier": "3.10.2",
-    "typescript-eslint": "^8.75.0",
+    "msw": "3.0.11",
+    "prettier": "3.10.3",
+    "typescript-eslint": "^8.76.0",
     "vitest": "^5.1.2"
   },
   "msw": {
